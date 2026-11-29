@@ -57,7 +57,34 @@
         tab.tabIndex = k === current ? 0 : -1;
       });
       if (remember) history.replaceState(null, '', '#' + slides[current].id);
+      reveal(tabs[current]);
     };
+    // The dock scrolls sideways when the tools do not fit: keep the chosen one in view, and fade the edges that hide more.
+    var dock = document.querySelector('.dock');
+    var frame = dock && dock.parentNode;
+    var reveal = function (tab) {
+      if (!dock || !tab || dock.scrollWidth <= dock.clientWidth) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var left = tab.offsetLeft - dock.offsetLeft - (dock.clientWidth - tab.offsetWidth) / 2;
+      dock.scrollTo({ left: Math.max(0, left), behavior: revealed && !still ? 'smooth' : 'auto' });
+      revealed = true;
+    };
+    var revealed = false;
+    var syncDock = function () {
+      if (!frame) return;
+      var max = dock.scrollWidth - dock.clientWidth;
+      var prev = max > 4 && dock.scrollLeft > 4, next = max > 4 && dock.scrollLeft < max - 4;
+      frame.classList.toggle('can-prev', prev);
+      frame.classList.toggle('can-next', next);
+      frame.querySelectorAll('[data-dock]').forEach(function (b) { b.hidden = b.getAttribute('data-dock') === '-1' ? !prev : !next; });
+    };
+    if (frame) {
+      dock.addEventListener('scroll', syncDock, { passive: true });
+      window.addEventListener('resize', function () { reveal(tabs[current]); syncDock(); });
+      frame.querySelectorAll('[data-dock]').forEach(function (b) {
+        b.addEventListener('click', function () { dock.scrollBy({ left: Number(b.getAttribute('data-dock')) * dock.clientWidth * 0.7, behavior: 'smooth' }); });
+      });
+    }
     var fromHash = function () {
       var id = location.hash.slice(1);
       for (var k = 0; k < n; k++) if (slides[k].id === id) return k;
@@ -67,6 +94,7 @@
     show(fromHash(), false);
     track.getBoundingClientRect();
     track.style.transition = '';
+    syncDock();
     tabs.forEach(function (tab, k) { tab.addEventListener('click', function () { show(k, true); }); });
     document.querySelectorAll('[data-step]').forEach(function (b) {
       b.addEventListener('click', function () { show(current + Number(b.getAttribute('data-step')), true); });

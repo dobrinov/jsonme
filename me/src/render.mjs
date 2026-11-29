@@ -549,7 +549,7 @@ ${list.length > 1 ? `<button class="arrow prev" type="button" aria-label="Previo
 ${slides}
 </div></div>
 </div>
-${list.length > 1 ? `<div class="dock" role="tablist" aria-label="Choose a tool">${dock}</div>` : ''}
+${list.length > 1 ? `<div class="dock-frame"><div class="dock" role="tablist" aria-label="Choose a tool">${dock}</div><button type="button" class="dock-edge prev" data-dock="-1" aria-label="More tools to the left" tabindex="-1" hidden>${ARR('M15 6l-6 6 6 6')}</button><button type="button" class="dock-edge next" data-dock="1" aria-label="More tools to the right" tabindex="-1" hidden>${ARR('M9 6l6 6-6 6')}</button></div>` : ''}
 </main>
 </div>`;
   const names = list.map((p) => p.name);

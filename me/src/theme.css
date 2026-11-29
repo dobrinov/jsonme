@@ -482,7 +482,23 @@ article.post { max-width: 720px; padding-top: 32px; padding-bottom: 64px; displa
 .arrow:hover { background: var(--chip); border-color: var(--field); }
 .arrow.prev { left: 0; }
 .arrow.next { right: 0; }
-.dock { flex: none; display: flex; justify-content: center; gap: clamp(0px, 0.8vw, 6px); align-items: flex-end; padding-bottom: clamp(12px, 3vh, 32px); }
+/* The dock scrolls sideways when the tools do not fit; fades and chevrons at the edges say there are more. */
+.dock-frame { flex: none; position: relative; min-width: 0; }
+.dock-frame::before, .dock-frame::after { content: ''; position: absolute; top: 0; bottom: 0; width: 56px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 1; }
+.dock-frame::before { left: 0; background: linear-gradient(90deg, var(--bg) 20%, transparent); }
+.dock-frame::after { right: 0; background: linear-gradient(270deg, var(--bg) 20%, transparent); }
+.dock-frame.can-prev::before, .dock-frame.can-next::after { opacity: 1; }
+.dock-edge { position: absolute; z-index: 2; top: calc(50% - clamp(6px, 1.5vh, 16px)); transform: translateY(-50%); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); color: var(--ink); box-shadow: 0 2px 8px rgba(21, 23, 28, 0.12); cursor: pointer; }
+.dock-edge svg { width: 16px; height: 16px; }
+.dock-edge.prev { left: 0; }
+.dock-edge.next { right: 0; }
+.dock-edge[hidden] { display: none; }
+.dock { display: flex; gap: clamp(0px, 0.8vw, 6px); align-items: flex-end; padding-bottom: clamp(12px, 3vh, 32px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 0 40px; }
+.dock::-webkit-scrollbar { display: none; }
+.dock button { flex: none; scroll-snap-align: center; }
+/* Centred when everything fits, starting at the left edge when it does not. */
+.dock button:first-child { margin-left: auto; }
+.dock button:last-child { margin-right: auto; }
 .dock button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 48px; height: clamp(70px, 10.5vh, 92px); padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .dock .tile { display: inline-flex; align-items: center; justify-content: center; width: clamp(36px, 5vh, 44px); height: clamp(36px, 5vh, 44px); border: 1px solid var(--line-soft); border-radius: 28%; background: var(--paper); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, background 0.35s, border-color 0.35s; }
 .dock .tile img { width: 55%; height: 55%; border-radius: 18%; object-fit: contain; opacity: 0.7; filter: grayscale(0.6); transition: width 0.35s, height 0.35s, opacity 0.35s, filter 0.35s; }
@@ -504,7 +520,7 @@ article.post { max-width: 720px; padding-top: 32px; padding-bottom: 64px; displa
   .logo { width: clamp(52px, 8vh, 72px); height: clamp(52px, 8vh, 72px); }
 }
 @media (max-width: 560px) and (max-height: 920px) { .facts-2 > div + div { display: none; } }
-@media (prefers-reduced-motion: reduce) { .deck-track, .slide, .dock * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .deck-track, .slide, .dock *, .dock-frame::before, .dock-frame::after { transition: none !important; } .dock { scroll-behavior: auto; } }
 
 /* Blog */
 main.blog { max-width: 720px; padding-top: 32px; padding-bottom: 96px; }
