@@ -523,7 +523,8 @@ export function renderTools(me, posts, { siteUrl = '', builtAt = new Date() } = 
   const ids = list.map((p) => slug(p.name) || 'tool');
   const slides = list.map((p, i) => {
     const links = [
-      ...(p.url ? [{ label: `Visit ${p.name}`, url: p.url }] : []),
+      // "Visit <name>" first, unless the project's own links already include its page
+      ...(p.url && !(p.links || []).some((l) => l && l.url === p.url) ? [{ label: `Visit ${p.name}`, url: p.url }] : []),
       ...(p.links || []).filter((l) => l && l.url && l.label)
     ].filter((l) => href(l.url) !== '#');
     const facts = [p.problem && ['The problem', p.problem], p.solves && ['What it does', p.solves]].filter(Boolean);
