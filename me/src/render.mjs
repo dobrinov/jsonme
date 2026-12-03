@@ -11,7 +11,7 @@ const THEME_SWITCH = `<span class="theme" role="group" aria-label="Theme" hidden
 // Applies a saved theme before first paint so the page does not flash.
 const THEME_BOOT = '<script>try{var t=localStorage.getItem("me-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>';
 // The {me} project page: the footer of every generated site links to it.
-const HOME = 'https://dobrinov.github.io/jsonme/';
+const HOME = 'https://dobrinov.github.io/tools/jsonme/';
 const MAX_OPEN_PRODUCTS = 3;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap';
 

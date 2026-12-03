@@ -3,170 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>{me} · a CV and blog in your own repo</title>
-<meta name="description" content="{me} turns me.json and a folder of Markdown posts into a CV and blog, published from your own repo by a GitHub Action. Built for software developers in the AI era.">
-<meta property="og:title" content="{me} · a CV and blog in your own repo">
-<meta property="og:description" content="A developer CV that shows proof, not keywords. Kept as me.json in your repo, published by a GitHub Action.">
-<meta property="og:image" content="https://dobrinov.github.io/jsonme/cv-light.png">
+<title>{me} has moved to dobrinov.github.io/tools/jsonme/</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://dobrinov.github.io/tools/jsonme/">
+<meta property="og:url" content="https://dobrinov.github.io/tools/jsonme/">
+<meta property="og:title" content="{me}">
+<meta property="og:image" content="https://dobrinov.github.io/tools/jsonme/og.png">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css">
-<!-- Privacy-friendly analytics by Plausible -->
-<script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init()
+  // {me}'s landing page moved to https://dobrinov.github.io/tools/jsonme/ (a Landing tour in the dobrinov.github.io repo).
+  // /write/, /example/ and the prompts stay here. Old links keep working: each old section goes to its slide.
+  (function () {
+    var map = { why: 'proof', career: 'career-line', llms: 'llm-patterns', readers: 'read-by-ai', start: 'install', 'start-h': 'install', format: 'install' };
+    var h = location.hash.slice(1).toLowerCase();
+    location.replace('/tools/jsonme/' + (map[h] ? '#' + map[h] : ''));
+  })();
 </script>
-<!-- Trace: how the page is used, in aggregate. Cookieless: nothing is stored on your device. -->
-<script>window.trace=window.trace||{q:[]};["track","identify","page","init","consent"].forEach(function(m){trace[m]=trace[m]||function(){trace.q.push([m,arguments])}})</script>
-<script src="https://app.tracetells.com/d.js?k=4ebeba7021224d28a3dce36a093d4cc4" data-key="4ebeba7021224d28a3dce36a093d4cc4" defer></script>
+<meta http-equiv="refresh" content="1; url=/tools/jsonme/">
 </head>
 <body>
-<div class="wrap">
-<header class="topbar">
-  <a class="mark" href="./"><b>{</b>me<b>}</b></a>
-  <nav class="nav">
-    <a class="hide-sm" href="write/">Write your CV</a>
-    <a class="hide-sm" href="#start">Publish</a>
-    <a href="example/">Example CV</a>
-    <a data-trace-event="source_opened" data-trace-props='{"place":"header"}' href="https://github.com/dobrinov/jsonme/tree/main/me" rel="noopener" target="_blank">GitHub</a>
-  </nav>
-</header>
-
-<main>
-<div class="hero">
-  <p class="eyebrow">CV and blog for software developers</p>
-  <h1>Your CV, in your own repo.</h1>
-  <p class="lead">{me} turns a <code>me.json</code> file and a folder of Markdown posts into a CV and blog, published by a GitHub Action. No server, no account, nothing to pay. Built to show what an AI can't write for you.</p>
-  <div class="cta">
-    <a class="btn primary" href="write/">Write your CV with AI</a>
-    <a class="btn" href="example/">See an example CV</a>
-  </div>
-</div>
-
-<figure class="shot" style="margin:0">
-  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dobrinov.github.io/jsonme/example</span></div>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="cv-dark.png">
-    <img src="cv-light.png" width="2400" height="1520" alt="The John Doe example CV: name and role, a one-sentence headline, four facts with numbers, and the start of the expertise section">
-  </picture>
-</figure>
-
-<section aria-labelledby="why">
-  <h2 id="why">Made for developers in the AI era</h2>
-  <p class="intro">Anyone can generate a CV full of keywords now. A {me} CV is built around the things that are hard to fake: what you shipped, how you think, and how you work with AI.</p>
-  <div class="grid">
-    <div class="card"><span class="tag">Proof</span><h3>Proof over keywords</h3><p>Every area of expertise needs one line of proof. Three signature stories carry the problem, what you did and the outcome, with links to the evidence.</p></div>
-    <div class="card"><span class="tag p">Depth</span><h3>Before AI, next to AI-native</h3><p>Engineering built before AI tools sits next to how you work with AI now: what you delegate, what you own, and how you verify it.</p></div>
-    <div class="card"><span class="tag">Overview</span><h3>Overview first</h3><p>A headline, four facts and a career line fit on one screen. Readers drill down into roles, stories and products only if they want to.</p></div>
-  </div>
-</section>
-
-<section aria-labelledby="career">
-  <h2 id="career">A career line that tells the story</h2>
-  <div class="split">
-    <ul class="points">
-      <li><b>One row per employer, product and school</b><span>Hover for dates, click for the details. It opens at the present and scrolls back through the years.</span></li>
-      <li><b>Growth inside one company</b><span>Several roles at one employer open as a growth path, with stories filed under the role they belong to.</span></li>
-      <li><b>Side products count</b><span>Products you built yourself get their own rows. A <span class="star">✦</span> marks the ones vibe-coded or revived with AI.</span></li>
-      <li><b>The AI era, marked</b><span>A hatched band shows where the AI era begins, so readers see which work came before it.</span></li>
-    </ul>
-    <figure class="shot" style="margin:0">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="timeline-dark.png">
-        <img src="timeline-light.png" width="2400" height="1520" alt="The career timeline: rows for employers and own products, a hatched AI era band, and stars on products revived or vibe-coded with AI" loading="lazy">
-      </picture>
-    </figure>
-  </div>
-</section>
-
-<section aria-labelledby="llms">
-  <h2 id="llms">How you use LLMs, found in your own prompts</h2>
-  <div class="split">
-    <ul class="points">
-      <li><b>Found, not claimed</b><span>An LLM reads the prompts you actually wrote, counts your habits and names them: pseudocode as the prompt, asking why before accepting, making the agent test its own work.</span></li>
-      <li><b>Overview first</b><span>One row of patterns per goal: planning, building, reviewing and more. A click shows what you do and what it gets you.</span></li>
-      <li><b>Runs where your prompts are</b><span>Hand <a href="patterns-prompt.md">the patterns prompt</a> to your own agent. Your prompts never leave your machine; you choose what goes on the CV.</span></li>
-      <li><b>Optional, like everything about AI</b><span>No AI story? Leave it out. A CV without AI content shows no AI section, no AI era and no “before AI”.</span></li>
-    </ul>
-    <figure class="shot" style="margin:0">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="llms-dark.png">
-        <img src="llms-light.png" width="2400" height="1520" alt="How I use LLMs on the John Doe CV: rows of pattern names grouped by goal, with one pattern open showing what it is and what it achieves" loading="lazy">
-      </picture>
-    </figure>
-  </div>
-</section>
-
-<section aria-labelledby="readers">
-  <h2 id="readers">Readable by people and by AI</h2>
-  <p class="intro">Recruiters paste CVs into an AI anyway. {me} publishes a version made for that next to the page for people, and a button that hands a reader's AI the right prompt.</p>
-  <div class="files">
-    <div class="file"><code>index.html</code><p>The CV, in light and dark, readable on a phone and printable.</p></div>
-    <div class="file"><code>cv.md</code><p>The whole CV as Markdown, for an AI to read.</p></div>
-    <div class="file"><code>llms.txt</code><p>Tells AI agents where everything is.</p></div>
-    <div class="file"><code>me.json</code><p>The source data, with a JSON Schema.</p></div>
-    <div class="file"><code>posts/</code><p>Your blog, from Markdown files.</p></div>
-    <div class="file"><code>feed.xml</code><p>An RSS feed of your posts.</p></div>
-  </div>
-</section>
-
-<section id="start" aria-labelledby="start-h">
-  <h2 id="start-h">Get started</h2>
-  <p class="intro">You need a GitHub account, git and Node 20 to try it locally. Your site goes live at <code>your-name.github.io/repo</code>.</p>
-  <ol class="steps">
-    <li>
-      <h3>Copy the template into a new folder</h3>
-      <p>It holds a starter <code>me.json</code>, a sample post and the publish workflow.</p>
-      <pre><code>git clone --depth 1 --branch v1 https://github.com/dobrinov/jsonme.git /tmp/jsonme
-cp -R /tmp/jsonme/me/template my-cv &amp;&amp; cd my-cv</code></pre>
-    </li>
-    <li>
-      <h3>Write your <code>me.json</code></h3>
-      <p>The quickest way: <a href="write/">give your AI our prompt and your LinkedIn PDF</a>, then paste the result to check it and preview your CV in the browser. Save it as <code>me.json</code> in the folder. To edit by hand, your editor autocompletes it from the schema, and you can check and preview it locally:</p>
-      <pre><code>node /tmp/jsonme/me/src/build.mjs --check            <span class="c"># validate me.json</span>
-node /tmp/jsonme/me/src/build.mjs --out _site        <span class="c"># then open _site/index.html</span></code></pre>
-    </li>
-    <li>
-      <h3>Push it to GitHub</h3>
-      <p>The workflow builds the site on every push to <code>main</code> and turns on GitHub Pages on the first run.</p>
-      <pre><code>git init -b main &amp;&amp; git add . &amp;&amp; git commit -m "My CV"
-gh repo create my-cv --public --source . --push</code></pre>
-    </li>
-  </ol>
-  <p class="caption">On GitLab, the template's <code>.gitlab-ci.yml</code> publishes to GitLab Pages instead.</p>
-</section>
-
-<section aria-labelledby="format">
-  <h2 id="format">The format</h2>
-  <p class="intro"><code>me.json</code> is <a href="https://jsonresume.org/schema" rel="noopener" target="_blank">JSON Resume</a> plus a few fields for what matters now. Only your name is required. The full list is in the <a href="https://github.com/dobrinov/jsonme/tree/main/me#format" rel="noopener" target="_blank">README</a>.</p>
-  <pre><code>{
-  <span class="k">"$schema"</span>: <span class="s">"https://raw.githubusercontent.com/dobrinov/jsonme/main/me/schema/v1.json"</span>,
-  <span class="k">"basics"</span>: { <span class="k">"name"</span>: <span class="s">"Ada Lovelace"</span>, <span class="k">"label"</span>: <span class="s">"Staff engineer at Analytical"</span> },
-  <span class="k">"headline"</span>: <span class="s">"I make slow systems fast without rewriting them."</span>,
-  <span class="k">"facts"</span>: [{ <span class="k">"value"</span>: <span class="s">"12 yrs"</span>, <span class="k">"label"</span>: <span class="s">"shipping software"</span> }],
-  <span class="k">"expertise"</span>: {
-    <span class="k">"engineering"</span>: [{ <span class="k">"name"</span>: <span class="s">"Performance"</span>, <span class="k">"proof"</span>: <span class="s">"p99 from 2s to 200ms on the checkout path"</span> }],
-    <span class="k">"ai"</span>: [{ <span class="k">"name"</span>: <span class="s">"Agentic coding"</span>, <span class="k">"proof"</span>: <span class="s">"Shipped a migration tool with Claude Code, reviewed every diff"</span> }]
-  },
-  <span class="k">"llms"</span>: { <span class="k">"patterns"</span>: [{ <span class="k">"name"</span>: <span class="s">"Pseudocode as the prompt"</span>, <span class="k">"goal"</span>: <span class="s">"planning"</span>, <span class="k">"achieves"</span>: <span class="s">"…"</span> }] },
-  <span class="k">"highlights"</span>: [{ <span class="k">"title"</span>: <span class="s">"…"</span>, <span class="k">"problem"</span>: <span class="s">"…"</span>, <span class="k">"did"</span>: <span class="s">"…"</span>, <span class="k">"outcome"</span>: <span class="s">"…"</span> }],
-  <span class="k">"work"</span>: [{ <span class="k">"name"</span>: <span class="s">"Analytical"</span>, <span class="k">"position"</span>: <span class="s">"Staff engineer"</span>, <span class="k">"startDate"</span>: <span class="s">"2021-03"</span> }],
-  <span class="k">"projects"</span>: [{ <span class="k">"name"</span>: <span class="s">"Engine"</span>, <span class="k">"startDate"</span>: <span class="s">"2026-02"</span>, <span class="k">"vibecoded"</span>: true }]
-}</code></pre>
-</section>
-
-</main>
-
-<footer>
-  <span>{me} by <a href="https://github.com/dobrinov" rel="noopener" target="_blank">Deyan Dobrinov</a></span>
-  <span><a data-trace-event="source_opened" data-trace-props='{"place":"footer"}' href="https://github.com/dobrinov/jsonme/tree/main/me" rel="noopener" target="_blank">Source on GitHub</a> · <a href="https://dobrinov.github.io/tools/">More tools</a></span>
-</footer>
-</div>
+<p style="font: 16px/1.5 system-ui, sans-serif; margin: 15vh auto; max-width: 520px; padding: 0 24px">{me} has a new page: <a href="/tools/jsonme/">dobrinov.github.io/tools/jsonme/</a>.</p>
 </body>
 </html>

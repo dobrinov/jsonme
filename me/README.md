@@ -14,7 +14,7 @@ The CV is built to show what can't be generated: engineering depth from before A
 | `template/` | Contents of the template repo people start from. |
 | `examples/john-doe/` | A fictional CV that uses every feature. It is the example on the project page, at `/example/`. |
 | `examples/dobrinov/` | A real CV converted from the old jsonme format. |
-| `site/` | The project page at https://dobrinov.github.io/jsonme/: `write/` turns a LinkedIn PDF into `me.json` with the reader's own AI (`prompt.md`) and checks and previews it in the browser with the builder's own modules. `sh site/build.sh` assembles it; `.github/workflows/pages.yml` publishes it. |
+| `site/` | What is published at https://dobrinov.github.io/jsonme/. The landing page itself is a [Landing](https://github.com/dobrinov/landing) tour at https://dobrinov.github.io/tools/jsonme/ (in the dobrinov.github.io repo); `index.html` here only redirects there. `write/` turns a LinkedIn PDF into `me.json` with the reader's own AI (`prompt.md`) and checks and previews it in the browser with the builder's own modules. `sh site/build.sh` assembles it; `.github/workflows/pages.yml` publishes it. |
 
 ## Use
 
