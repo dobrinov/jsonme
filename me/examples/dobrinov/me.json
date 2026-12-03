@@ -310,7 +310,7 @@
       "startDate": "2026-10",
       "vibecoded": true,
       "tagline": "A calm, sidebar-first browser in the spirit of Arc.",
-      "icon": "https://dobrinov.github.io/circle/assets/icon.png",
+      "icon": "https://dobrinov.github.io/tools/circle/icon.png",
       "problem": "Tabs pile up, browsers compete for your attention, and your AI agent cannot drive the browser you actually use.",
       "solves": "Spaces, Spotlight, split view and docked DevTools, built in Rust on Chromium, with an MCP server for AI agents. Open source.",
       "links": [
