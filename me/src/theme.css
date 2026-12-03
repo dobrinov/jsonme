@@ -502,11 +502,12 @@ article.post { max-width: 720px; padding-top: 32px; padding-bottom: 64px; displa
 /* Centred when everything fits, starting at the left edge when it does not. */
 .dock button:first-child { margin-left: auto; }
 .dock button:last-child { margin-right: auto; }
-.dock button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 48px; height: clamp(70px, 10.5vh, 92px); padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.dock button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: clamp(70px, 10.5vh, 92px); padding: 0 5px 20px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .dock .tile { display: inline-flex; align-items: center; justify-content: center; width: clamp(36px, 5vh, 44px); height: clamp(36px, 5vh, 44px); border: 1px solid var(--line-soft); border-radius: 28%; background: var(--paper); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), margin 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, background 0.35s, border-color 0.35s; }
 .dock .tile img { width: 55%; height: 55%; border-radius: 18%; object-fit: contain; opacity: 0.7; filter: grayscale(0.6); transition: width 0.35s, height 0.35s, opacity 0.35s, filter 0.35s; }
 .dock .tile .initials { font-size: 13px; color: var(--muted); }
-.dock .name { font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; color: var(--ink); opacity: 0; transition: opacity 0.25s; }
+/* the name floats under the tile, so a long name never widens its button: every tile gets the same gap */
+.dock .name { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; color: var(--ink); opacity: 0; transition: opacity 0.25s; }
 .dock button:hover .tile img { opacity: 1; }
 /* every tile sits in a box as tall as the chosen one, so the small ones line up with its middle, not its bottom */
 .dock .tile { margin: calc((clamp(48px, 7.5vh, 64px) - clamp(36px, 5vh, 44px)) / 2) 0; }
